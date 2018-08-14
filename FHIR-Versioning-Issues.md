@@ -61,4 +61,14 @@ Downsides:
 
 #### Convert all incoming data to FHIR STU3
 
-Because STU3 is the most current release of FHIR, conceptually it makes the most sense to upgrade the older resources to the newer standard.
+Because STU3 is the most current release of FHIR, conceptually it makes the most sense to upgrade the older resources to the newer standard. We are already using STU3 (ostensibly) internally, so there is no change needed to the UI or current API. The only changes would be internal in processing the resources.
+
+**Implementation discussion**: 
+We want to maintain provenance of data elements, so we want to retain as much in the original format as makes sense. The DataReceipt should necessarily remain in the raw format as it was received. The curated models will remain as STU3. So the question is then should the Resources table contain raw or converted resources? I see 3 options:
+
+1. Convert the resource when parsing the DataReceipt - only store the converted resource
+2. Convert the resource only when running the merger - only store the raw unconverted resource
+3. Convert the resource when parsing the DataReceipt - store both the raw and converted resource, with a new "parent" foreign key on the converted pointing to the id of the raw resource.
+
+
+I don't envision any major performance differences between these, where I see a difference is 3 will increase the amount of storage used, but potentially make it easier to debug issues arising from the conversion. My preference is 1 or 3, but don't have strong objections to 2.

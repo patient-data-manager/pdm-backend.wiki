@@ -54,7 +54,7 @@ Downside:
 - Unclear at this point how this will work with the manual deconfliction and curation UI
 
 
-##### Convert all incoming data to FHIR DSTU2
+#### Convert all incoming data to FHIR DSTU2
 Because more of our targeted vendors support DSTU2 than STU3, one option is to use DSTU2 everywhere internally and expose the data as DSTU2. 
 
 Upside:
@@ -68,7 +68,7 @@ Downsides:
  - what will we do when 4 comes out?
  - Unclear at this point how this will work with the manual deconfliction and curation UI
 
-##### Convert all incoming data to FHIR STU3
+#### Convert all incoming data to FHIR STU3
 Fewer of our target providers support STU3 than DSTU2, but enough to make STU3 a reasonable target. Currently we target the STU3 endpoints where available anyway.
 
 Upside:

@@ -20,7 +20,7 @@ After some review and testing of this algorithm, a few issues present themselves
 
 Other "gotchas" to be aware of:
 
- - Two resources from the same source should never be merged.
+ - Two resources from the same source should never be merged and so shouldn't be considered for deconfliction. (i.e., if the original source considers them distinct, we should too)
  - Certain resource types are more likely than others to be duplicated across sources. Conditions tracked across providers would not be uncommon. Multiple different providers having the same Observation is unlikely but possible. Different providers tracking the same Encounter wouldn't make sense. 
 
 ### Recommendations

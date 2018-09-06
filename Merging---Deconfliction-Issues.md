@@ -18,6 +18,11 @@ After some review and testing of this algorithm, a few issues present themselves
  - FHIR "options": certain fields have options for what type they can be, for example Condition.onset[x] (onsetDateTime, onsetAge, onsetPeriod) -- the algorithm will consider these to be different fields.
  - Date handling: No consideration for "close enough" or overlapping ranges. For conditions that are significant enough to be tracked by multiple providers (for instance diabetes) there is the potential for dates to vary.
 
+Other "gotchas" to be aware of:
+
+ - Two resources from the same source should never be merged.
+ - Certain resource types are more likely than others to be duplicated across sources. Conditions tracked across providers would not be uncommon. Multiple different providers having the same Observation is unlikely but possible. Different providers tracking the same Encounter wouldn't make sense. 
+
 ### Recommendations
 
 To address these limitations, I propose the following:

@@ -29,7 +29,7 @@ Other "gotchas" to be aware of:
 To address these limitations, I propose the following:
 
  - Extend the concept of "equivalence" to additional types. The reference implementation shouldn't contain all of SNOMED to handle code hierarchies, but being aware of the possibility is important. (Level of Effort: low)
- - Context awareness to mark certain fields as more or less important. (Level of Effort: medium)
+ - Context awareness to mark certain fields as more or less important. (Level of Effort: low)
  - Implement the ability to consider multiple fields together, for example start date and end date, code and system. (Level of Effort: medium)
- - Implement index-agnostic array comparison. (Level of effort: medium-high. May not be feasible without significant modifications to the algorithm)
+ - Implement index-agnostic array comparison. (Level of effort: medium-high)
  - TBD

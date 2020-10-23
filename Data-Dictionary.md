@@ -97,15 +97,16 @@ Stores a [FHIR Condition](https://www.hl7.org/fhir/condition.html) record.
 Stores a [FHIR Coverage](https://www.hl7.org/fhir/coverage.html) record.
 
 # DataReceipt
+One of the original goals of the Health Data Manager project  (subsequently renamed Patient Data Manger) was to demonstrate the concept of a Health Data Receipt.  This table represents that concept. 
 
 | Property       | Type     | Nil? | Description
 |----------------|----------|------|------------------
-| profile_id     | Profile  | No   | ?
-| provider_id    | Provider | No   | ?
-| data_type      | string   | No   | ?
-| data           | JSON     | No   | ?
-| processed      | boolean  | Yes  | ?
-| processed_time | datetime | Yes  | ?
+| profile_id     | Profile  | No   | The id of the profile that data belongs too
+| provider_id    | Provider | No   | The id of the provider that data came from
+| data_type      | string   | No   | The type of data that contained in the receipt (fhir, fitbit ...)
+| data           | JSON     | No   | The json payload of the data
+| processed      | boolean  | Yes  | Has the data been processed and incorporated into the profile 
+| processed_time | datetime | Yes  | When was it processed
 
 # Device
 
@@ -149,15 +150,15 @@ A FHIR MedicationStatement record.
 
 # OauthAccessGrant
 
-This table is likely part of an included gem.
+This table is part of the included Doorkeeper OAuth2 gem.
 
 # OauthAccessToken
 
-This table is likely part of an included gem.
+This table is part of the included Doorkeeper OAuth2 gem.
 
 # OauthApplication
 
-This table is likely part of an included gem.
+This table is part of the included Doorkeeper OAuth2 gem.
 
 # Observation
 
@@ -181,18 +182,18 @@ A FHIR Procedure record.
 
 # ProfileProvider
 
-???
+This table maps Providers to Profiles and stores relevent authentication token information 
 
 | Property      | Type     | Nil? | Description
 |---------------|----------|------|------------------
-| profile       | Profile  | No   | ?
-| provider      | Provider | No   | ?
-| subject_id    | string   | Yes  | ?
-| access_token  | string   | Yes  | ?
-| refresh_token | string   | Yes  | ?
-| last_sync     | datetime | Yes  | ?
-| scopes        | string   | Yes  | ?
-| expires_at    | integer  | Yes  | ?
+| profile       | Profile  | No   | The profile
+| provider      | Provider | No   | The provider 
+| subject_id    | string   | Yes  | The id of the subject at the providers site.
+| access_token  | string   | Yes  | The current access token to request data with from the site
+| refresh_token | string   | Yes  | The refresh token for the site to obtain updated access_tokens 
+| last_sync     | datetime | Yes  | The last time the data for the profile was linked from the provider
+| scopes        | string   | Yes  | The scopes that have been granted to access the subjects information at the site 
+| expires_at    | integer  | Yes  | The time the current token expires and requires a refresh 
 
 # Profile
 
@@ -231,16 +232,16 @@ A provider - a medical institution or other source of patient records.
 
 | Property               | Type    | Nil? | Description
 |------------------------|---------|------|------------------
-| parent_id              | integer | Yes  | ?
-| provider_type          | string  | No   | ?
+| parent_id              | integer | Yes  | Identifier of the parent provider if one exists  
+| provider_type          | string  | No   | 
 | name                   | string  | No   | Human readable name
 | description            | string  | No   | Human readable description
-| base_endpoint          | string  | Yes  | ?
-| token_endpoint         | string  | Yes  | ?
-| authorization_endpoint | string  | Yes  | ?
-| scopes                 | string  | Yes  | OAuth scopes?
-| client_id              | string  | Yes  | ?
-| client_secret          | string  | Yes  | ?
+| base_endpoint          | string  | Yes  | The base endpoint for the providers api 
+| token_endpoint         | string  | Yes  | The endpoint to obtain tokens from
+| authorization_endpoint | string  | Yes  | The authorization endpoint for the provider
+| scopes                 | string  | Yes  | The default scopes to request access for for the provider
+| client_id              | string  | Yes  | The OAuth client id used to access the site
+| client_secret          | string  | Yes  | The OAuth secret used to access the site
 | street                 | string  | Yes  | Street portion of their street address
 | city                   | string  | Yes  | City portion of their street address
 | state                  | string  | Yes  | State portion of their street address
@@ -257,13 +258,13 @@ Previous versions of Resources?
 | provider                  | Provider    | No   | The provider that generated the resource
 | data_receipt              | DataReceipt | No   | The associated DataReceipt
 | resource_type             | string      | No   | The FHIR resource type?
-| provider_resource_id      | string      | No   | ???
-| provider_resource_version | string      | No   | ???
+| provider_resource_id      | string      | No   | The id of the resource at the providers site
+| provider_resource_version | string      | No   | The version of the resource at the providers site
 | fhir_version              | string      | No   | FHIR version?
-| merged                    | boolean     | No   | ???
-| boolean                   | boolean     | No   | ?!
-| resource                  | JSON        | Yes  | ???
-| jsonb                     | JSON        | Yes  | ?!
+| merged                    | boolean     | No   | Has the resource been merged into the profile 
+| boolean                   | boolean     | No   |  NOT USED -- I believe this is extraneous cruft from poor migration definition 
+| resource                  | JSON        | Yes  | JSON blob of the resource 
+| jsonb                     | JSON        | Yes  | NOT USED -- I believe this is extraneous cruft from poor migration definition 
 
 # Resource
 
@@ -276,13 +277,13 @@ A FHIR resource?
 | provider                   | Provider    | No   | The provider that generated the resource
 | data_receipt               | DataReceipt | No   | The associated DataReceipt
 | resource_type              | string      | No   | The FHIR resource type?
-| provider_resource_id       | string      | No   | ???
-| provider_resource_version  | string      | No   | ???
+| provider_resource_id       | string      | No   | The id of the resource at the providers site
+| provider_resource_version  | string      | No   | The version of the resource at the providers site
 | data_specification_version | string      | No   | FHIR version?
-| merged                     | boolean     | No   | ???
-| boolean                    | boolean     | No   | ?!
-| resource                   | JSON        | Yes  | ???
-| jsonb                      | JSON        | Yes  | ?!
+| merged                     | boolean     | No   | Has the resource been merged into the profile
+| boolean                    | boolean     | No   |  NOT USED -- I believe this is extraneous cruft from poor migration definition 
+| resource                   | JSON        | Yes  | The json blob of the resource 
+| jsonb                      | JSON        | Yes  |  NOT USED -- I believe this is extraneous cruft from poor migration definition 
 
 
 # UploadedDocument
